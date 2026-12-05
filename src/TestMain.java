@@ -3,11 +3,8 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class TestMain {
-    public static void main(String[] args)
-            throws FileNotFoundException {
-
-        Scanner scanner = new Scanner(
-                new File("res/input1.txt"));
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner scanner = new Scanner(new File("res/input1.txt"));
 
         int graphNumber = 1;
 
@@ -36,9 +33,7 @@ public class TestMain {
                 lineScanner.close();
             }
 
-            // DFS 실행
-            System.out.println();
-            System.out.println("그래프 [" + graphNumber + "]");
+            System.out.println("\n그래프 [" + graphNumber + "]");
             System.out.println("----------------------------");
 
             System.out.println("깊이 우선 탐색");
@@ -50,5 +45,50 @@ public class TestMain {
         }
 
         scanner.close();
+
+        Scanner scanner2 = new Scanner(
+                new File("res/input2.txt"));
+
+        graphNumber = 1;
+
+        System.out.println("\n2. 최단 경로 구하기 수행 결과");
+
+        while (scanner2.hasNextInt()) {
+
+            int n = scanner2.nextInt();
+            scanner2.nextLine();
+
+            int[][] weightGraph = new int[n + 1][n + 1];
+
+            for (int i = 1; i <= n; i++) {
+
+                String line = scanner2.nextLine();
+                while (line.trim().isEmpty()) {
+                    line = scanner2.nextLine();
+                }
+                Scanner lineScanner = new Scanner(line);
+
+                int vertex = lineScanner.nextInt();
+
+                while (lineScanner.hasNextInt()) {
+                    int adjacent = lineScanner.nextInt();
+                    int weight = lineScanner.nextInt();
+                    weightGraph[vertex][adjacent] = weight;
+                }
+
+                lineScanner.close();
+            }
+
+            System.out.println("\n그래프 [" + graphNumber + "]");
+            System.out.println("----------------------------");
+
+            Dijkstra.dijkstra(weightGraph, n);
+
+            System.out.println("=========================");
+
+            graphNumber++;
+        }
+
+        scanner2.close();
     }
 }
